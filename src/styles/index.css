@@ -1373,7 +1373,7 @@ body::after {
 
   .menu-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2rem;
   }
   .menu-item--1,
   .menu-item--2,
@@ -1382,6 +1382,9 @@ body::after {
     grid-column: 1 / -1;
     grid-row: auto;
   }
+  .menu-item--2 {
+    padding-top: 1rem;
+  }
   .menu-item--3 {
     grid-template-columns: 1fr;
   }
@@ -1389,10 +1392,10 @@ body::after {
     order: -1;
   }
   .menu-item--4 {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: 7.5rem minmax(0, 1fr);
   }
   .menu-item--4 .menu-item__media {
-    width: 6.5rem;
+    width: 7.5rem;
   }
 
   .full-menu__columns {
