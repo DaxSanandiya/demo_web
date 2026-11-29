@@ -7,7 +7,8 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "typecheck": "tsc -b --pretty false"
+    "typecheck": "tsc -b --pretty false",
+    "capture:showcase": "node scripts/capture-showcase.mjs && python scripts/optimize-showcase.py"
   },
   "dependencies": {
     "react": "^19.3.1",
