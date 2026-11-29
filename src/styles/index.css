@@ -1327,14 +1327,21 @@ body::after {
   .hero {
     padding-top: 7.5rem;
   }
+  .hero__inner {
+    gap: 1.5rem;
+  }
   .hero__copy {
-    padding-block: 1rem 0;
+    padding-block: 0.75rem 0;
+  }
+  .hero__eyebrow {
+    margin-bottom: 1rem;
   }
   .hero__title {
-    font-size: clamp(3rem, 12vw, 5rem);
+    font-size: clamp(2.9rem, 12vw, 5rem);
   }
   .hero__lede {
     max-width: 42ch;
+    margin-top: 1.25rem;
   }
   .hero__figure {
     width: 100%;
@@ -1434,10 +1441,11 @@ body::after {
 
 @media (max-width: 400px) {
   .hero__title {
-    font-size: 2.9rem;
+    font-size: clamp(2.7rem, 12vw, 2.9rem);
   }
   .hero__actions {
     gap: 1.25rem;
+    margin-top: 1.5rem;
   }
   .hero__actions .btn {
     width: 100%;
