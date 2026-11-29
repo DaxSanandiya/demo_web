@@ -27,10 +27,13 @@ const DIAGNOSTICS_PATH = path.resolve(
 )
 
 const VIEWPORTS = [
-  { name: 'desktop-1440x1000', width: 1440, height: 1000 },
-  { name: 'tablet-834x1112', width: 834, height: 1112 },
-  { name: 'mobile-390x844', width: 390, height: 844 },
   { name: 'narrow-360x800', width: 360, height: 800 },
+  { name: 'mobile-390x844', width: 390, height: 844 },
+  { name: 'mobile-large-430x932', width: 430, height: 932 },
+  { name: 'tablet-768x1024', width: 768, height: 1024 },
+  { name: 'tablet-834x1112', width: 834, height: 1112 },
+  { name: 'desktop-1280x900', width: 1280, height: 900 },
+  { name: 'desktop-1440x1000', width: 1440, height: 1000 },
 ]
 
 const diagnostics = {
@@ -254,6 +257,12 @@ for (const viewport of VIEWPORTS) {
   diagnostics.console[viewport.name] = consoleMessages
 
   await page.screenshot({ path: path.join(SHOT_DIR, `${viewport.name}.png`) })
+  if (viewport.name === 'mobile-390x844') {
+    await page.screenshot({
+      path: path.join(SHOT_DIR, 'mobile-full-page.png'),
+      fullPage: true,
+    })
+  }
   if (viewport.name === 'desktop-1440x1000') {
     await page.screenshot({
       path: path.join(SHOT_DIR, 'desktop-full-page.png'),
@@ -361,7 +370,10 @@ await writeFile(DIAGNOSTICS_PATH, JSON.stringify(diagnostics, null, 2))
 console.log(
   JSON.stringify(
     {
-      screenshots: VIEWPORTS.map((v) => `${v.name}.png`).concat('desktop-full-page.png'),
+      screenshots: VIEWPORTS.map((v) => `${v.name}.png`).concat([
+        'mobile-full-page.png',
+        'desktop-full-page.png',
+      ]),
       overflow: Object.fromEntries(
         Object.entries(diagnostics.viewports).map(([k, v]) => [k, v.document.horizontalOverflowPx]),
       ),

@@ -1298,6 +1298,11 @@ body::after {
 }
 
 @media (max-width: 767px) {
+  /* Keep editorial breathing room without carrying the desktop scale. */
+  .section-pad {
+    padding-block: 4rem;
+  }
+
   .site-nav,
   .site-header__cta {
     display: none;
