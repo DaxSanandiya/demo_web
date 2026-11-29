@@ -1400,7 +1400,17 @@ body::after {
 
   .full-menu__columns {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2rem;
+  }
+  .full-menu__item-name {
+    font-size: 1rem;
+  }
+  .full-menu__item-detail {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .full-menu__item-price {
+    font-size: 0.9rem;
   }
 
   .gallery__grid {
