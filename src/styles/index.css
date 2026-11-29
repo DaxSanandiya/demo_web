@@ -1422,7 +1422,7 @@ body::after {
 
   .gallery__grid {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2rem;
   }
   .gallery__item--room,
   .gallery__item--pastry,
@@ -1432,8 +1432,19 @@ body::after {
     grid-column: 1 / -1;
     margin-top: 0;
   }
+  .gallery__item--pastry {
+    width: 88%;
+    margin-left: auto;
+  }
   .gallery__item--pastry .gallery__frame {
     aspect-ratio: 4 / 3;
+  }
+  .gallery__item--pastry .gallery__frame img {
+    object-position: center 42%;
+  }
+  .gallery__item--matcha {
+    width: 88%;
+    margin-right: auto;
   }
   .gallery__item--matcha .gallery__frame {
     aspect-ratio: 4 / 5;
