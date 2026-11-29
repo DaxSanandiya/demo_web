@@ -49,3 +49,9 @@ The CSS `@font-face` unicode ranges are copied from the Google Fonts stylesheet 
 ## Reference images
 
 `design-references/font.jpg`, `font2.jpg`, `web1.jpg`, `web2.jpg` and the files in `img/` were supplied with the task. They were inspected only for file metadata (dimensions: 736 px wide, 736–1460 px tall). **They were not visually inspected** because this model has no image input, and they are not included in the built site. No traces, colour samples or copied layouts were taken from them.
+
+## Documentation showcase captures
+
+The nine WebP files in `docs/screenshots/showcase/` are **documentation only**. They are rendered website sections captured from the production preview by `scripts/capture-showcase.mjs`, decoded and optimized to WebP by `scripts/optimize-showcase.py`. They are not served by the site and introduce no new photography, font or runtime asset. Their content is governed by the licences already recorded above: Unsplash License for the site photography and SIL Open Font License 1.1 for the self-hosted fonts. Original SVG site graphics remain project-authored.
+
+Provenance, filenames, viewport details and verification limits are recorded in [`docs/screenshots/showcase/README.md`](screenshots/showcase/README.md). Existing full-page QA captures remain untouched in `artifacts/` and the older curated directory.
