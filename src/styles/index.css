@@ -1460,6 +1460,11 @@ body::after {
     gap: 0.65rem;
     padding: 1.25rem 0;
   }
+  .visit__map-wrap {
+    width: min(100%, 22rem);
+    margin-inline: auto;
+    padding: 1rem;
+  }
 
   .footer__top,
   .footer__bottom {
