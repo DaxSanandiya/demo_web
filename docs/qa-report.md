@@ -237,3 +237,104 @@ A programmatic luminance/edge map of the story source showed strong photographic
 - **Loading artifacts:** the reported symptom is consistent with image decoding/screenshot-viewer timing; it is not reproducible in the captured PNGs. QA capture is now hardened against it.
 - **Intentionally empty design areas:** none in the gallery or story. The Visit map remains intentionally abstract and explicitly labelled decorative; it is not a photograph.
 - **Unresolved:** this model still cannot view images. Human review of `artifacts/screenshots/final-audit/` is required before claiming visual sign-off.
+
+---
+
+## Mobile-first refinement and final verification — 29 November 2026
+
+### Scope and evidence
+
+This final pass treated mobile as the primary layout. The verified baseline at `84667da` was captured at seven viewports, then each section was refined and committed independently: `162ee05` (base spacing), `8ac8b8e` (hero), `2a2268e` (featured menu), `dd20bc5` (full menu), `180cea5` (story), `6e27096` (gallery), `612cd31` (visit) and `d8bdce2` (footer). The approved Plum Nocturne identity, typography, motif, section order, copy, local assets and interactions were preserved.
+
+Raw evidence from the final production build:
+
+| Evidence | Location |
+| --- | --- |
+| Seven-viewport DOM, geometry, interaction, console and network diagnostics | `artifacts/qa-diagnostics-final.json` |
+| Final viewport and full-page screenshots | `artifacts/screenshots/final/` |
+| Image decode, visibility and network audit | `artifacts/asset-audit.json` |
+| Image-only screenshots | `artifacts/screenshots/final-audit/` |
+| Lighthouse accessibility, best-practices and SEO reports | `artifacts/qa/lighthouse-mobile-final.json`, `artifacts/qa/lighthouse-mobile-final.html` |
+| Curated repository screenshots | `docs/screenshots/` |
+
+**Visual-inspection limitation:** this authoring model still cannot view image files. Browser previews were opened, but no screenshot was visually inspected and no visual approval is claimed. Screenshots, decoded-image state, DOM geometry, computed styles, console/network evidence and automated audits are the available substitutes. Human review of `docs/screenshots/` remains required before client presentation.
+
+### Build and static checks
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | Passed, no diagnostics |
+| `npm run build` | Passed — `index.html` 1.05 kB (0.53 kB gzip), CSS 30.81 kB (7.32 kB gzip), JS 242.28 kB (74.77 kB gzip) |
+| Production preview | `npm run preview -- --port 4174`; final checks used `http://127.0.0.1:4174` |
+| Rollup override | Required by local Application Control policy; build completes normally with `@rollup/wasm-node@4.68.8` |
+
+### Seven-viewport results
+
+Captured at 29 November 2026 08:20 UTC. Every value below came from the final production build.
+
+| Viewport | Document height | Horizontal overflow | Broken images | Console errors | Failed requests | Sub-44 px targets |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 360 × 800 | 10,305 px | 0 | 0 | 0 | 0 | 0 |
+| 390 × 844 | 10,488 px | 0 | 0 | 0 | 0 | 0 |
+| 430 × 932 | 10,565 px | 0 | 0 | 0 | 0 | 0 |
+| 768 × 1024 | 7,796 px | 0 | 0 | 0 | 0 | 0 |
+| 834 × 1112 | 7,906 px | 0 | 0 | 0 | 0 | 0 |
+| 1280 × 900 | 7,031 px | 0 | 0 | 0 | 0 | 0 |
+| 1440 × 1000 | 7,572 px | 0 | 0 | 0 | 0 | 0 |
+
+`document.scrollWidth === document.clientWidth` and no element outside `aria-hidden` decoration extended past the viewport at any size. Real full-page captures were generated at both 390 × 844 and 1440 × 1000.
+
+### Mobile composition changes verified by geometry
+
+| Area | Baseline | Final | Observation |
+| --- | --- | --- | --- |
+| Hero copy → photograph | 40 px at 360–430 px | 24 px at 360–430 px | Headline, orange accent, lede, CTAs and 4:5 image remain; 360 px headline scales proportionally |
+| Featured menu item gaps | 48 px | 32 px | One-column sequence retained; desktop pair alignment unchanged |
+| Featured biscuit thumbnail | 104 px at 430 px | 120 px at 430 px; 192 px below 400 px | Thumbnail size no longer inverts as the viewport grows |
+| Full menu | 40 px group gaps, 0.74 rem detail text | 32 px gaps, 0.8 rem detail text | Names, descriptions, prices and placeholder badge unchanged |
+| Story copy → photograph | 32 px; square mobile crop | 24 px; 4:3 mobile crop | Full 4:3 source composition shown; desktop square crop unchanged |
+| Gallery item gaps | 40 px; five equal-width blocks | 32 px; pastry and matcha at 88% with opposing alignment | Five-image order, ratios and captions retained; desktop offsets unchanged |
+| Decorative visit map | Up to 464 px tall at 430 px | 426 px tall at 430 px | Capped at 22 rem on mobile; explicit decorative disclosure retained |
+| Footer top block | 443 px at 360/390 px | 323 px at 360/390/430 px | Two 44 px-tappable nav columns at every mobile width |
+
+Mobile document heights fell by 535 px at 360, 542 px at 390 and 462 px at 430. Tablet and desktop document heights are unchanged from the baseline.
+
+### Links, navigation and interactions
+
+- 23 links audited; 0 missing internal anchors.
+- Six section anchors clicked (`#menu`, `#full-menu`, `#story`, `#gallery`, `#visit`, `#top`): each set the correct hash and positioned its target 88 px below the fixed header (`#top` at 0 px).
+- Three CTAs resolved as intended: “Explore the menu” → `#menu`; “Find the café” → `#visit`; “Visit us” → `#visit`.
+- Mobile menu opens with `aria-expanded="true"`, locks body scroll and focuses the first link; a link navigates to `#story`; Escape and the toggle both close it, unlock scroll and restore focus to the toggle.
+- Resize handling was exercised by the QA script; the panel closes when the viewport reaches the desktop breakpoint.
+- First Tab lands on the visible skip link.
+- With `prefers-reduced-motion: reduce`, `scroll-behavior` is `auto` and the button transition is `1e-05s`.
+- External demo links open in a new tab with `rel="noopener noreferrer"` and retain their placeholder labels.
+- One `h1`, 14 headings in order, both self-hosted font families loaded, and 22 visible fictional/placeholder/demo mentions at every viewport.
+
+### Image decoding and composition
+
+`scripts/asset-audit.mjs` scrolled through the page and called `img.decode()` on every rendered image. At both 1440 × 1000 and 390 × 844, all 10 rendered images decoded successfully, were visible with `object-fit: cover`, and showed no frame background colour. All 18 local WebP files decoded with Pillow. Network evidence records 18 image responses with 0 failures and 0 console messages.
+
+Image-specific positioning is limited to two cases: the hero retains `object-position: 50% 38%`, and the mobile pastry frame uses `center 42%` for its 4:3 crop. Every other rendered image remains centred. No global `object-position` rule was introduced, no photograph was replaced, and `menu-flat-white-720/1080.webp` remains intentionally unrendered as documented in `docs/asset-manifest.md`.
+
+### Lighthouse
+
+Run through the OpenCode browser tool against the final production preview:
+
+| Category | Score |
+| --- | ---: |
+| Accessibility | 1.00 |
+| Best Practices | 1.00 |
+| SEO | 1.00 |
+
+`failures: []`. Reports: `artifacts/qa/lighthouse-mobile-final.json` and `artifacts/qa/lighthouse-mobile-final.html`. Lighthouse performance benchmarking was **not** run, so no performance score is claimed.
+
+### Final status and remaining limitations
+
+All automated checks passed after the last application change. Subsequent work in this phase adds only documentation and curated captures; no `src/`, `public/`, `scripts/` or `package.json` file changed after the final verification.
+
+1. Human visual review is still required; this model did not visually inspect the reference images, screenshots or generated PNGs and has not granted visual sign-off.
+2. Photographer attribution remains unverified because the Unsplash pages returned HTTP 401 during asset preparation; no names were invented.
+3. Contact destinations remain intentional placeholders and must be replaced with real client details before commercial deployment.
+4. No unit-test framework was added; the checks actually run are typecheck, production build, Playwright QA capture, image decode/network audit and Lighthouse.
+5. Lighthouse performance was not benchmarked, and the stacked mobile/tablet hero intentionally extends beyond one viewport.
