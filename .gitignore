@@ -1,0 +1,18 @@
+# Dependencies and generated build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local QA evidence; curated screenshots live in docs/screenshots/
+artifacts/
+
+# Supplied design references and temporary local files
+design-references/
+img/
+.opencode/
+*.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
